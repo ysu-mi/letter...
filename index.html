@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Just a night &lt;3</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(270deg, #2e003e, #3d1a54, #2e003e);
+      background-size: 600% 600%;
+      font-family: 'Raleway', sans-serif;
+      overflow: hidden;
+      color: #eee;
+      position: relative;
+    }
+
+    .card {
+      width: 60vw;
+      max-width: 700px;
+      display: grid;
+      justify-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Envelope container */
+    .envelope {
+      width: 100%;
+      aspect-ratio: 5/3;
+      position: relative;
+      cursor: pointer;
+      border-radius: 4px;
+      background: #2b2b2b; /* grey base */
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Yellow "M" lines like Gmail flap */
+    .envelope::before,
+    .envelope::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      border: 3px solid #f5e96d;
+      border-top: none;
+      background: transparent;
+      box-sizing: border-box;
+    }
+    .envelope::before {
+      left: 0;
+      border-right: none;
+      clip-path: polygon(0 0, 100% 100%, 0 100%);
+    }
+    .envelope::after {
+      right: 0;
+      border-left: none;
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    }
+
+    /* Seal with text */
+    .seal {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: violet;
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 12px;
+      font-weight: bold;
+      color: #222;
+      z-index: 4;
+    }
+
+    /* Paper (letter) */
+    .paper {
+      display: none; /* hidden by default */
+      width: 90%;
+      margin: 20px auto 0;
+      background: #2b2b2b; /* greyish background */
+      color: #f5e96d;      /* soft yellow text */
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      text-align: center;
+      z-index: 5;
+    }
+    .paper h1 {
+      margin: 0 0 16px;
+      font-size: 28px;
+      color: #ffd966; /* brighter yellow for the title */
+      text-shadow: 0 0 8px rgba(255, 217, 102, 0.6);
+    }
+    .paper p {
+      margin: 8px 0;
+      line-height: 1.8;
+      font-size: 18px;
+      white-space: pre-line;
+      color: #f5e96d;
+      text-shadow: 0 0 6px rgba(245, 233, 109, 0.4);
+    }
+
+    /* Opened state shows the letter */
+    .opened .paper {
+      display: block;
+    }
+
+    /* Hearts animation */
+    .heart {
+      position: absolute;
+      color: violet;
+      font-size: 20px;
+      animation: floatUp 4s linear forwards;
+      opacity: 0.8;
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="envelope" id="envelope" aria-label="Open the envelope">
+      <div class="seal">click me</div>
+    </div>
+
+    <div class="paper" id="paper" aria-live="polite">
+      <h1>Just a night &lt;3</h1>
+      <p>
+As the Moon shined with glistening shimmer,
+it couldn't help but envy the shine of your making.
+A sight I'd stare at endlessly for days,
+I wonder if this could be mine one day.
+Faintly as the night seems, I pray it to be,
+what I need to be, I will be,
+just to see this sight with my own two eyes.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const card = document.getElementById('card');
+    const envelope = document.getElementById('envelope');
+    const body = document.body;
+
+    envelope.addEventListener('click', () => {
+      card.classList.add('opened');
+    });
+
+    // Hearts generator
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (16 + Math.random() * 20) + 'px';
+      body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 4000);
+    }, 300); // every 0.3s
+  </script>
+</body>
+</html>
